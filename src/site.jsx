@@ -1,11 +1,11 @@
-import { email, pinterest, studioWork } from './content.js'
+import { email, pinterest, sitePath, studioWork } from './content.js'
 import { JupiterStory } from './jupiter.jsx'
 import performance from './pinterest-performance.json'
 
 function Wordmark({ footer = false }) {
   return (
-    <a className={`wordmark${footer ? ' wordmark-footer' : ''}`} href="/" aria-label="THE SIGMAS home">
-      <img src="/media/mark.png" width="34" height="34" alt="" />
+    <a className={`wordmark${footer ? ' wordmark-footer' : ''}`} href={sitePath('/')} aria-label="THE SIGMAS home">
+      <img src={sitePath('/media/mark.png')} width="34" height="34" alt="" />
       <span>THE SIGMAS</span>
     </a>
   )
@@ -24,7 +24,7 @@ function Header({ path }) {
         <Wordmark />
         <nav aria-label="Main navigation">
           {nav.map(([href, label]) => (
-            <a key={href} href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>
+            <a key={href} href={sitePath(href)} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>
           ))}
         </nav>
         <a className="pinterest-link" href={pinterest} target="_blank" rel="noreferrer">Pinterest</a>
@@ -39,11 +39,11 @@ function Footer() {
       <div className="shell footer-inner">
         <Wordmark footer />
         <nav aria-label="Footer navigation">
-          <a href="/what-we-do/">What we do</a>
-          <a href="/studio/">Studio</a>
-          <a href="/developer/">Developer app</a>
-          <a href="/privacy/">Privacy policy</a>
-          <a href="/contact/">Contact</a>
+          <a href={sitePath('/what-we-do/')}>What we do</a>
+          <a href={sitePath('/studio/')}>Studio</a>
+          <a href={sitePath('/developer/')}>Developer app</a>
+          <a href={sitePath('/privacy/')}>Privacy policy</a>
+          <a href={sitePath('/contact/')}>Contact</a>
           <a href={pinterest} target="_blank" rel="noreferrer">Pinterest</a>
         </nav>
         <span className="footer-credit">© {new Date().getUTCFullYear()} THE SIGMAS</span>
@@ -55,7 +55,7 @@ function Footer() {
 function WorkGraphic({ type }) {
   return (
     <div className="work-graphic">
-      <img src={`/media/horizon/study-${type}.webp`} alt="" width="700" height="480" loading="lazy" />
+      <img src={sitePath(`/media/horizon/study-${type}.webp`)} alt="" width="700" height="480" loading="lazy" />
     </div>
   )
 }
@@ -123,7 +123,7 @@ function Home() {
             <span className="eyebrow"><span className="short-rule" aria-hidden="true" /> OUR WORK</span>
             <h2 id="work-title">From idea to screen.</h2>
           </div>
-          <a className="text-link" href="/what-we-do/">See how we work</a>
+          <a className="text-link" href={sitePath('/what-we-do/')}>See how we work</a>
         </div>
         <div className="work-grid">
           {studioWork.map(work => <WorkCard work={work} key={work.id} />)}
@@ -140,7 +140,7 @@ function Home() {
           </div>
           <div>
             <p>Our work draws on spaceflight, imagined landscapes and Indian perspectives, with a visual direction tailored to each collection.</p>
-            <a className="text-link" href="/studio/">About THE SIGMAS</a>
+            <a className="text-link" href={sitePath('/studio/')}>About THE SIGMAS</a>
           </div>
         </div>
       </section>
@@ -159,7 +159,7 @@ function PageIntro({ label, title, children, artwork, actions }) {
       </div>
       {artwork && (
         <figure className="page-model">
-          <img src={`/media/page-models/${artwork.name}.webp`} alt={artwork.alt} width="1080" height="730" />
+          <img src={sitePath(`/media/page-models/${artwork.name}.webp`)} alt={artwork.alt} width="1080" height="730" />
         </figure>
       )}
     </header>
@@ -199,7 +199,7 @@ function Studio() {
         <p>THE SIGMAS explores planetary landscapes, imagined expeditions and Indian spaceflight through digital art. We build distinct visual directions for wallpaper collections and adapt the artwork to the way people use their devices.</p>
         <p>The opening scene uses a Cassini cloud map to bring Jupiter’s bands and faint dust rings to life as you scroll.</p>
         <div className="button-row">
-          <a className="button button-dark" href="/what-we-do/">See our process</a>
+          <a className="button button-dark" href={sitePath('/what-we-do/')}>See our process</a>
           <a className="button button-outline" href={pinterest} target="_blank" rel="noreferrer">Find us on Pinterest</a>
         </div>
       </div>
@@ -218,7 +218,7 @@ function Developer() {
           <span className="eyebrow">INTEGRATION STATUS</span>
           <h2>Planned integration</h2>
           <p>Pinterest API access has yet to be granted. This page describes the proposed app and its intended use.</p>
-          <a className="text-link" href="/privacy/">Privacy policy</a>
+          <a className="text-link" href={sitePath('/privacy/')}>Privacy policy</a>
         </aside>
         <div className="prose">
           <section>
@@ -235,7 +235,7 @@ function Developer() {
           </section>
           <section>
             <h2>Authorization and data</h2>
-            <p>The connection would use permissions limited to this workflow. Any scheduled publishing would run inside the studio app. The <a href="/privacy/">privacy policy</a> describes data handling and how to reach THE SIGMAS.</p>
+            <p>The connection would use permissions limited to this workflow. Any scheduled publishing would run inside the studio app. The <a href={sitePath('/privacy/')}>privacy policy</a> describes data handling and how to reach THE SIGMAS.</p>
           </section>
         </div>
       </div>
@@ -311,7 +311,7 @@ export function App({ path }) {
   const page = views[path] ?? (
     <section className="shell section inner-page">
       <PageIntro label="PAGE NOT FOUND" title="Off the map." />
-      <a className="button button-dark" href="/">Back to THE SIGMAS</a>
+      <a className="button button-dark" href={sitePath('/')}>Back to THE SIGMAS</a>
     </section>
   )
 

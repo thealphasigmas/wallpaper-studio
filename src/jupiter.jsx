@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react'
 import { createJupiterGlobe, progressToTurn } from './jupiter-globe.js'
+import { sitePath } from './content.js'
 
-const media = '/media/jupiter'
+const media = sitePath('/media/jupiter')
 const cassini = 'https://science.nasa.gov/photojournal/cassinis-best-maps-of-jupiter-cylindrical-map/'
 const clamp = value => Math.min(1, Math.max(0, value))
 

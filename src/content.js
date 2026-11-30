@@ -1,4 +1,10 @@
-export const origin = 'https://the-sigmas-studio.lord-8992.chatgpt.site'
+const base = import.meta.env.BASE_URL
+
+export const origin = import.meta.env.VITE_SITE_ORIGIN ?? 'https://the-sigmas-studio.lord-8992.chatgpt.site'
+
+export function sitePath(path) {
+  return base + path.slice(1)
+}
 export const pinterest = 'https://www.pinterest.com/alpha7555/'
 export const email = 'slip-spew-fox@duck.com'
 
@@ -57,5 +63,6 @@ export const pages = {
 }
 
 export function getPath(pathname) {
-  return pathname.endsWith('/') ? pathname : `${pathname}/`
+  const relativePath = pathname.startsWith(base) ? pathname.slice(base.length - 1) : pathname
+  return relativePath.endsWith('/') ? relativePath : `${relativePath}/`
 }
