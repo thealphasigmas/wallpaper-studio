@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://thealphasigmas.github.io/wallpaper-studio/sitemap.xml
